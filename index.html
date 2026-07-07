@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2: Authentication, Malware & Mobile Security Fundamentals</title>
+<style>
+  :root{
+    --navy:#0a2647;
+    --blue-deep:#144272;
+    --blue:#205295;
+    --blue-bright:#2c74b3;
+    --blue-light:#eaf3fb;
+    --blue-pale:#dbeafe;
+    --white:#ffffff;
+    --text:#122238;
+    --muted:#5b7185;
+    --green:#0a7d38;
+    --amber:#8a4b00;
+    --red:#a32020;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--white);
+    color:var(--text);
+    line-height:1.7;
+  }
+  a{color:var(--blue-deep);}
+  .hero{
+    background:linear-gradient(135deg, var(--navy), var(--blue-bright));
+    color:var(--white);
+    padding:60px 20px 80px;
+    text-align:center;
+  }
+  .hero .badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.4);
+    padding:6px 16px;
+    border-radius:30px;
+    font-size:0.8rem;
+    margin-bottom:18px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .hero h1{font-size:2.3rem;margin-bottom:12px;}
+  .hero p{font-size:1.05rem;max-width:720px;margin:0 auto;color:var(--blue-pale);}
+
+  nav.topnav{
+    background:var(--navy);
+    display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+    padding:10px;position:sticky;top:0;z-index:200;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+  }
+  nav.topnav a{
+    color:var(--blue-pale);text-decoration:none;padding:7px 12px;border-radius:6px;
+    font-size:0.8rem;font-weight:600;transition:0.2s;white-space:nowrap;
+  }
+  nav.topnav a:hover{background:var(--blue-bright);color:white;}
+
+  .container{max-width:1080px;margin:0 auto;padding:50px 20px;}
+
+  .toc{
+    background:var(--blue-light);
+    border:1px solid var(--blue-pale);
+    border-radius:14px;
+    padding:28px 32px;
+    margin-bottom:60px;
+  }
+  .toc h2{color:var(--navy);margin-bottom:16px;font-size:1.3rem;}
+  .toc ol{padding-left:22px;}
+  .toc > ol > li{margin-bottom:12px;font-weight:700;color:var(--blue-deep);}
+  .toc ol ol{margin-top:6px;font-weight:400;}
+  .toc ol ol li{margin-bottom:5px;color:var(--text);font-size:0.93rem;}
+  .toc a{text-decoration:none;color:inherit;}
+  .toc a:hover{text-decoration:underline;color:var(--blue-bright);}
+
+  section.module{
+    margin-bottom:90px;
+    scroll-margin-top:70px;
+  }
+  .module-header{
+    display:flex;align-items:center;gap:16px;margin-bottom:18px;
+  }
+  .module-number{
+    background:var(--navy);color:white;min-width:52px;height:52px;
+    border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;font-weight:800;flex-shrink:0;
+  }
+  .module-header h2{color:var(--navy);font-size:1.6rem;}
+  h3.subhead{
+    color:var(--blue-deep);
+    font-size:1.2rem;
+    margin:30px 0 10px;
+    border-left:5px solid var(--blue-bright);
+    padding-left:12px;
+    scroll-margin-top:70px;
+  }
+  p{margin-bottom:12px;color:var(--text);}
+  .analogy{
+    background:var(--blue-pale);
+    border-left:5px solid var(--blue-bright);
+    padding:14px 18px;
+    border-radius:8px;
+    font-size:0.92rem;
+    color:var(--blue-deep);
+    margin:14px 0;
+  }
+  .analogy strong{color:var(--navy);}
+  ul.simple, ol.simple{padding-left:22px;margin-bottom:14px;}
+  ul.simple li, ol.simple li{margin-bottom:8px;}
+  .diagram-box{
+    background:var(--blue-light);
+    border:1px solid var(--blue-pale);
+    border-radius:14px;
+    padding:22px;
+    margin:22px 0;
+    text-align:center;
+    overflow-x:auto;
+  }
+  .diagram-box .caption{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:10px;
+    font-style:italic;
+  }
+  table.info-table{
+    width:100%;border-collapse:collapse;margin:16px 0;
+    box-shadow:0 3px 12px rgba(20,66,114,0.08);
+    border-radius:10px;overflow:hidden;
+  }
+  table.info-table th{
+    background:var(--blue-deep);color:white;text-align:left;padding:11px 14px;font-size:0.87rem;
+  }
+  table.info-table td{
+    padding:11px 14px;border-bottom:1px solid var(--blue-pale);font-size:0.89rem;
+  }
+  table.info-table tr:nth-child(even) td{background:var(--blue-light);}
+  .formula{
+    background:var(--navy);
+    color:#8ecae6;
+    font-family:'Consolas', monospace;
+    padding:14px 20px;
+    border-radius:10px;
+    margin:14px 0;
+    font-size:0.95rem;
+    overflow-x:auto;
+  }
+  .key-point{
+    background:#e3f8ea;
+    border-left:5px solid var(--green);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin:14px 0;
+    color:#0a5c2b;
+  }
+  .warning-point{
+    background:#fff1dc;
+    border-left:5px solid var(--amber);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin:14px 0;
+    color:var(--amber);
+  }
+  .danger-point{
+    background:#fbe6e6;
+    border-left:5px solid var(--red);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin:14px 0;
+    color:var(--red);
+  }
+  .back-top{
+    display:inline-block;margin-top:24px;font-size:0.82rem;color:var(--blue-bright);text-decoration:none;font-weight:600;
+  }
+  .back-top:hover{text-decoration:underline;}
+  footer{
+    background:var(--navy);color:var(--blue-pale);text-align:center;padding:30px 20px;font-size:0.85rem;
+  }
+  footer strong{color:white;}
+
+  svg text{font-family:'Segoe UI', Arial, sans-serif;}
+  .svg-box{fill:var(--white);stroke:var(--blue-bright);stroke-width:2;}
+  .svg-box-dark{fill:var(--blue-deep);stroke:var(--navy);stroke-width:2;}
+  .svg-box-alt{fill:var(--blue-pale);stroke:var(--blue);stroke-width:2;}
+  .svg-box-danger{fill:#fbe6e6;stroke:var(--red);stroke-width:2;}
+  .svg-label{fill:var(--navy);font-weight:700;font-size:14px;}
+  .svg-label-white{fill:white;font-weight:700;font-size:13px;}
+  .svg-sub{fill:var(--muted);font-size:11px;}
+  .svg-arrow{stroke:var(--blue-deep);stroke-width:2.5;fill:none;marker-end:url(#arrowhead);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">Course Module · Unit 2</span>
+  <h1>🛡️ Authentication, Malware & Mobile Security Fundamentals</h1>
+  <p>Seven core topics — from password systems and Kerberos to computer viruses and mobile banking security — explained in plain language with visual diagrams.</p>
+</div>
+
+<nav class="topnav">
+  <a href="#m1">1. Password Authentication</a>
+  <a href="#m2">2. Kerberos Protocol</a>
+  <a href="#m3">3. MD5 & SHA-1</a>
+  <a href="#m4">4. Malicious Software</a>
+  <a href="#m5">5. Virus Life Cycle</a>
+  <a href="#m6">6. GSM AAA</a>
+  <a href="#m7">7. CDMA & Banking Security</a>
+</nav>
+
+<div class="container">
+
+  <div class="toc" id="top">
+    <h2>📑 Table of Contents</h2>
+    <ol>
+      <li><a href="#m1">Password-Based Authentication Techniques</a>
+        <ol>
+          <li><a href="#m1-1">How Password Authentication Works</a></li>
+          <li><a href="#m1-2">Weaknesses & Improved Techniques</a></li>
+        </ol>
+      </li>
+      <li><a href="#m2">Kerberos Protocol & Realm in Kerberos Protocol</a>
+        <ol>
+          <li><a href="#m2-1">How the Kerberos Protocol Works</a></li>
+          <li><a href="#m2-2">What Is a Kerberos Realm?</a></li>
+        </ol>
+      </li>
+      <li><a href="#m3">Hashing Algorithms: MD5 and SHA-1 Foundations</a>
+        <ol>
+          <li><a href="#m3-1">How Hash Functions Work</a></li>
+          <li><a href="#m3-2">MD5 vs SHA-1</a></li>
+        </ol>
+      </li>
+      <li><a href="#m4">Malicious Code: Malicious Software and Its Types</a></li>
+      <li><a href="#m5">Life Cycle of a Computer Virus & Virus Countermeasures</a>
+        <ol>
+          <li><a href="#m5-1">The Four Phases of a Virus</a></li>
+          <li><a href="#m5-2">Countermeasures</a></li>
+        </ol>
+      </li>
+      <li><a href="#m6">Mobile Phone Security: AAA in GSM Phones</a></li>
+      <li><a href="#m7">Security in CDMA Communication & Online/Mobile Banking Security</a>
+        <ol>
+          <li><a href="#m7-1">CDMA Security Features</a></li>
+          <li><a href="#m7-2">Online & Mobile Banking Security</a></li>
+        </ol>
+      </li>
+    </ol>
+  </div>
+
+  <svg width="0" height="0">
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <polygon points="0 0, 10 4, 0 8" fill="#144272"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- ============ MODULE 1 ============ -->
+  <section class="module" id="m1">
+    <div class="module-header">
+      <div class="module-number">1</div>
+      <h2>Password-Based Authentication Techniques</h2>
+    </div>
+
+    <h3 class="subhead" id="m1-1">1.1 How Password Authentication Works</h3>
+    <p>Password authentication is the oldest and most common way to prove "you are who you say you are." At its core, it's simple: the system stores something derived from your password, and checks it against what you type in each time.</p>
+    <div class="analogy"><strong>Simple analogy:</strong> Think of a locker combination. The locker doesn't remember your face — it just checks whether the number you enter matches the number set on the lock.</div>
+    <p>Systems never (should) store your actual password in plain text. Instead, they store a <strong>hash</strong> of it:</p>
+    <ol class="simple">
+      <li>You create an account and type a password.</li>
+      <li>The system runs it through a one-way hash function and stores only the hash.</li>
+      <li>When you log in, it hashes what you typed and <strong>compares the hashes</strong> — not the actual passwords.</li>
+      <li>If hashes match → access granted.</li>
+    </ol>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 200" width="100%" style="max-width:680px;">
+        <rect x="20" y="20" class="svg-box" rx="8" width="160" height="45"/>
+        <text x="100" y="48" text-anchor="middle" class="svg-label" font-size="12">User enters password</text>
+        <line x1="100" y1="65" x2="100" y2="90" class="svg-arrow"/>
+        <rect x="20" y="90" class="svg-box-alt" rx="8" width="160" height="45"/>
+        <text x="100" y="118" text-anchor="middle" class="svg-label" font-size="12">Hash function (+ salt)</text>
+        <line x1="180" y1="112" x2="240" y2="112" class="svg-arrow"/>
+        <rect x="240" y="90" class="svg-box-dark" rx="8" width="180" height="45"/>
+        <text x="330" y="118" text-anchor="middle" class="svg-label-white" font-size="12">Compare with stored hash</text>
+        <line x1="420" y1="112" x2="480" y2="112" class="svg-arrow"/>
+        <rect x="480" y="70" class="svg-box-alt" rx="8" width="180" height="35"/>
+        <text x="570" y="92" text-anchor="middle" class="svg-label" font-size="12">✅ Match → Login</text>
+        <rect x="480" y="115" class="svg-box-danger" rx="8" width="180" height="35"/>
+        <text x="570" y="137" text-anchor="middle" class="svg-label" font-size="12" fill="#a32020">❌ No match → Deny</text>
+      </svg>
+      <p class="caption">Fig 1.1 — Password verification uses hash comparison, never stores the plain password.</p>
+    </div>
+
+    <h3 class="subhead" id="m1-2">1.2 Weaknesses & Improved Techniques</h3>
+    <table class="info-table">
+      <tr><th>Weakness</th><th>Description</th><th>Improved Technique</th></tr>
+      <tr><td>Weak/reused passwords</td><td>Easy to guess or crack via dictionary attacks</td><td>Enforce strong password policies</td></tr>
+      <tr><td>Same hash = same password</td><td>Attackers pre-compute common hashes (rainbow tables)</td><td><strong>Salting:</strong> add a unique random value before hashing so identical passwords produce different hashes</td></tr>
+      <tr><td>Password theft/phishing</td><td>Single factor (just a password) is risky if stolen</td><td><strong>Multi-Factor Authentication (MFA):</strong> combine password with OTP, biometrics, or a hardware token</td></tr>
+      <tr><td>Password reuse across systems</td><td>One breach compromises multiple accounts</td><td><strong>Single Sign-On (SSO)</strong> with strong central protection, or password managers</td></tr>
+    </table>
+    <p>Authentication factors are generally grouped into three categories, and strong systems combine more than one:</p>
+    <ul class="simple">
+      <li><strong>Something you know</strong> — password, PIN</li>
+      <li><strong>Something you have</strong> — OTP device, smart card, phone</li>
+      <li><strong>Something you are</strong> — fingerprint, face, iris (biometrics)</li>
+    </ul>
+    <div class="key-point">✅ Key takeaway: Salting defeats precomputed attacks, and MFA ensures that even a stolen password alone isn't enough to break in.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 2 ============ -->
+  <section class="module" id="m2">
+    <div class="module-header">
+      <div class="module-number">2</div>
+      <h2>Kerberos Protocol & Realm in Kerberos Protocol</h2>
+    </div>
+
+    <h3 class="subhead" id="m2-1">2.1 How the Kerberos Protocol Works</h3>
+    <p>Kerberos is a network authentication protocol (used heavily in Windows Active Directory) that lets users prove their identity <strong>once</strong> and then access multiple services — without repeatedly typing passwords, and without sending passwords over the network at all.</p>
+    <p>It uses three trusted components, together called the <strong>Key Distribution Center (KDC)</strong>:</p>
+    <ul class="simple">
+      <li><strong>Authentication Server (AS):</strong> Verifies the user's identity at login.</li>
+      <li><strong>Ticket Granting Server (TGS):</strong> Issues tickets for specific services.</li>
+      <li><strong>Application Server:</strong> The actual service the user wants to access (e.g., a file server).</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 320" width="100%" style="max-width:680px;">
+        <text x="70" y="25" text-anchor="middle" class="svg-label" font-size="13">Client</text>
+        <text x="360" y="25" text-anchor="middle" class="svg-label" font-size="13">AS</text>
+        <text x="360" y="45" text-anchor="middle" class="svg-sub" font-size="10">(Authentication Server)</text>
+        <text x="650" y="25" text-anchor="middle" class="svg-label" font-size="13">TGS</text>
+
+        <line x1="70" y1="55" x2="70" y2="300" stroke="#c9d8e8" stroke-width="2"/>
+        <line x1="360" y1="55" x2="360" y2="300" stroke="#c9d8e8" stroke-width="2"/>
+        <line x1="650" y1="55" x2="650" y2="300" stroke="#c9d8e8" stroke-width="2"/>
+
+        <line x1="70" y1="75" x2="360" y2="75" class="svg-arrow"/>
+        <text x="215" y="68" text-anchor="middle" class="svg-sub" font-size="10">1. Login request (username)</text>
+
+        <line x1="360" y1="115" x2="70" y2="115" class="svg-arrow"/>
+        <text x="215" y="108" text-anchor="middle" class="svg-sub" font-size="10">2. Session key + Ticket-Granting-Ticket (TGT)</text>
+
+        <line x1="70" y1="160" x2="650" y2="160" class="svg-arrow"/>
+        <text x="360" y="152" text-anchor="middle" class="svg-sub" font-size="10">3. Client sends TGT + request for service access</text>
+
+        <line x1="650" y1="200" x2="70" y2="200" class="svg-arrow"/>
+        <text x="360" y="192" text-anchor="middle" class="svg-sub" font-size="10">4. TGS returns Service Ticket</text>
+
+        <line x1="70" y1="245" x2="650" y2="270" class="svg-arrow"/>
+        <text x="360" y="237" text-anchor="middle" class="svg-sub" font-size="10">5. Client presents Service Ticket directly to Application Server</text>
+
+        <rect x="230" y="270" class="svg-box-alt" rx="8" width="260" height="40"/>
+        <text x="360" y="295" text-anchor="middle" class="svg-label" font-size="12">✅ Access granted without resending password</text>
+      </svg>
+      <p class="caption">Fig 2.1 — Kerberos ticket-based authentication flow: password is used only once, at login.</p>
+    </div>
+    <div class="analogy"><strong>Simple analogy:</strong> Kerberos works like an amusement park. You show your ID once at the entrance gate (AS) to get a wristband (TGT). Then you show the wristband — not your ID again — to get ride-specific tickets (Service Tickets) from a ticket booth (TGS), and use those tickets to get on rides (Application Servers).</div>
+
+    <h3 class="subhead" id="m2-2">2.2 What Is a Kerberos Realm?</h3>
+    <p>A <strong>Realm</strong> is simply the administrative domain that a Kerberos KDC is responsible for — typically matching an organization's network (e.g., <em>COMPANY.COM</em>). All users and services within one realm trust the same KDC.</p>
+    <ul class="simple">
+      <li>Each realm has its own AS and TGS.</li>
+      <li>Usernames are often written as <strong>user@REALM</strong> (e.g., alice@COMPANY.COM) to identify which realm they belong to.</li>
+      <li><strong>Cross-Realm Authentication:</strong> If a user in Realm A needs to access a service in Realm B, the two realms must have a trust relationship, allowing their KDCs to vouch for each other's tickets.</li>
+    </ul>
+    <div class="key-point">✅ Key takeaway: Realms allow Kerberos to scale across large, multi-department, or even multi-organization networks while keeping trust boundaries clearly defined.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 3 ============ -->
+  <section class="module" id="m3">
+    <div class="module-header">
+      <div class="module-number">3</div>
+      <h2>Hashing Algorithms: MD5 and SHA-1 Foundations</h2>
+    </div>
+
+    <h3 class="subhead" id="m3-1">3.1 How Hash Functions Work</h3>
+    <p>A hash function takes an input of <em>any size</em> and produces a fixed-size output called a <strong>hash value</strong> or <strong>digest</strong>. It's a one-way street — you cannot reverse a hash to get back the original data.</p>
+    <ul class="simple">
+      <li><strong>Deterministic:</strong> Same input always produces the same hash.</li>
+      <li><strong>Fixed length:</strong> Output size stays the same, no matter the input size.</li>
+      <li><strong>One-way:</strong> Practically impossible to reverse-engineer the input from the hash.</li>
+      <li><strong>Avalanche effect:</strong> A tiny change in input drastically changes the output.</li>
+      <li><strong>Collision-resistant (ideally):</strong> Extremely hard to find two different inputs producing the same hash.</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 150" width="100%" style="max-width:640px;">
+        <rect x="20" y="45" class="svg-box" rx="8" width="180" height="55"/>
+        <text x="110" y="68" text-anchor="middle" class="svg-label" font-size="12">Input Data</text>
+        <text x="110" y="86" text-anchor="middle" class="svg-sub" font-size="10">(any size — file, message)</text>
+
+        <line x1="200" y1="72" x2="260" y2="72" class="svg-arrow"/>
+
+        <rect x="260" y="35" class="svg-box-dark" rx="8" width="180" height="75"/>
+        <text x="350" y="65" text-anchor="middle" class="svg-label-white" font-size="12">Hash Function</text>
+        <text x="350" y="83" text-anchor="middle" fill="#c9def7" font-size="10">(MD5 / SHA-1 / SHA-256)</text>
+        <text x="350" y="98" text-anchor="middle" fill="#c9def7" font-size="10">One-way, no key</text>
+
+        <line x1="440" y1="72" x2="500" y2="72" class="svg-arrow"/>
+
+        <rect x="500" y="45" class="svg-box-alt" rx="8" width="180" height="55"/>
+        <text x="590" y="68" text-anchor="middle" class="svg-label" font-size="12">Fixed-size Digest</text>
+        <text x="590" y="86" text-anchor="middle" class="svg-sub" font-size="10">e.g., 128-bit or 160-bit</text>
+      </svg>
+      <p class="caption">Fig 3.1 — Any input, regardless of size, always produces a fixed-length hash output.</p>
+    </div>
+
+    <h3 class="subhead" id="m3-2">3.2 MD5 vs SHA-1</h3>
+    <table class="info-table">
+      <tr><th>Feature</th><th>MD5</th><th>SHA-1</th></tr>
+      <tr><td>Digest size</td><td>128 bits</td><td>160 bits</td></tr>
+      <tr><td>Developed by</td><td>Ronald Rivest (1991)</td><td>NSA / NIST (1995)</td></tr>
+      <tr><td>Number of rounds</td><td>64</td><td>80</td></tr>
+      <tr><td>Current security status</td><td>❌ Broken — collisions found; unsuitable for security use</td><td>❌ Broken — practical collision attacks demonstrated; deprecated</td></tr>
+      <tr><td>Still used for</td><td>Non-security checksums (e.g., verifying accidental file corruption)</td><td>Legacy systems only; being phased out</td></tr>
+      <tr><td>Recommended replacement</td><td colspan="2" style="text-align:center;"><strong>SHA-256 or SHA-3</strong> for any real security purpose</td></tr>
+    </table>
+    <div class="danger-point">⚠️ Important: Both MD5 and SHA-1 are considered <strong>cryptographically broken</strong> today — attackers can deliberately craft two different files with the same hash (a "collision"). They are taught for historical/foundational understanding, not for use in new secure systems.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 4 ============ -->
+  <section class="module" id="m4">
+    <div class="module-header">
+      <div class="module-number">4</div>
+      <h2>Malicious Code: Malicious Software and Its Types</h2>
+    </div>
+    <p>"Malware" is any software intentionally designed to cause damage, steal data, or gain unauthorized access. Understanding the different types helps you recognize and defend against them.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 280" width="100%" style="max-width:760px;">
+        <rect x="300" y="15" class="svg-box-dark" rx="8" width="180" height="40"/>
+        <text x="390" y="40" text-anchor="middle" class="svg-label-white" font-size="13">MALWARE</text>
+
+        <line x1="390" y1="55" x2="130" y2="85" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="250" y2="85" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="390" y2="85" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="530" y2="85" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="650" y2="85" class="svg-arrow"/>
+
+        <rect x="60" y="85" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="130" y="108" text-anchor="middle" class="svg-label" font-size="11">Virus</text>
+        <text x="130" y="122" text-anchor="middle" class="svg-sub" font-size="9">Needs host file to spread</text>
+
+        <rect x="185" y="85" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="255" y="108" text-anchor="middle" class="svg-label" font-size="11">Worm</text>
+        <text x="255" y="122" text-anchor="middle" class="svg-sub" font-size="9">Self-replicates, no host needed</text>
+
+        <rect x="320" y="85" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="390" y="108" text-anchor="middle" class="svg-label" font-size="11">Trojan Horse</text>
+        <text x="390" y="122" text-anchor="middle" class="svg-sub" font-size="9">Disguised as legit software</text>
+
+        <rect x="455" y="85" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="525" y="108" text-anchor="middle" class="svg-label" font-size="11">Ransomware</text>
+        <text x="525" y="122" text-anchor="middle" class="svg-sub" font-size="9">Encrypts data, demands payment</text>
+
+        <rect x="580" y="85" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="650" y="108" text-anchor="middle" class="svg-label" font-size="11">Spyware</text>
+        <text x="650" y="122" text-anchor="middle" class="svg-sub" font-size="9">Secretly monitors activity</text>
+
+        <line x1="390" y1="55" x2="130" y2="165" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="255" y2="165" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="390" y2="165" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="525" y2="165" class="svg-arrow"/>
+        <line x1="390" y1="55" x2="650" y2="165" class="svg-arrow"/>
+
+        <rect x="60" y="165" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="130" y="188" text-anchor="middle" class="svg-label" font-size="11">Adware</text>
+        <text x="130" y="202" text-anchor="middle" class="svg-sub" font-size="9">Floods unwanted ads</text>
+
+        <rect x="185" y="165" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="255" y="188" text-anchor="middle" class="svg-label" font-size="11">Rootkit</text>
+        <text x="255" y="202" text-anchor="middle" class="svg-sub" font-size="9">Hides deep, admin-level access</text>
+
+        <rect x="320" y="165" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="390" y="188" text-anchor="middle" class="svg-label" font-size="11">Logic Bomb</text>
+        <text x="390" y="202" text-anchor="middle" class="svg-sub" font-size="9">Triggers on a condition/date</text>
+
+        <rect x="455" y="165" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="525" y="188" text-anchor="middle" class="svg-label" font-size="11">Keylogger</text>
+        <text x="525" y="202" text-anchor="middle" class="svg-sub" font-size="9">Records keystrokes</text>
+
+        <rect x="580" y="165" class="svg-box" rx="6" width="140" height="45"/>
+        <text x="650" y="188" text-anchor="middle" class="svg-label" font-size="11">Botnet Agent</text>
+        <text x="650" y="202" text-anchor="middle" class="svg-sub" font-size="9">Joins remote-controlled network</text>
+      </svg>
+      <p class="caption">Fig 4.1 — Common categories of malicious software.</p>
+    </div>
+
+    <table class="info-table">
+      <tr><th>Type</th><th>Key Characteristic</th><th>Real-World Example</th></tr>
+      <tr><td>Virus</td><td>Attaches itself to a legitimate file/program and spreads when that file runs</td><td>ILOVEYOU virus (2000)</td></tr>
+      <tr><td>Worm</td><td>Spreads on its own across networks without needing a host file</td><td>WannaCry (2017)</td></tr>
+      <tr><td>Trojan Horse</td><td>Pretends to be useful software while secretly performing malicious actions</td><td>Fake "PDF converter" apps stealing data</td></tr>
+      <tr><td>Ransomware</td><td>Encrypts victim's files and demands payment for the decryption key</td><td>Colonial Pipeline attack (2021)</td></tr>
+      <tr><td>Spyware</td><td>Secretly monitors user activity and sends data to attacker</td><td>Keyloggers capturing banking credentials</td></tr>
+      <tr><td>Rootkit</td><td>Hides at a deep system level to maintain long-term hidden control</td><td>Kernel-level rootkits evading antivirus</td></tr>
+      <tr><td>Logic Bomb</td><td>Dormant code that activates only when a specific condition is met</td><td>An employee's code deleting files after their termination date</td></tr>
+    </table>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 5 ============ -->
+  <section class="module" id="m5">
+    <div class="module-header">
+      <div class="module-number">5</div>
+      <h2>Life Cycle of a Computer Virus & Virus Countermeasures</h2>
+    </div>
+
+    <h3 class="subhead" id="m5-1">5.1 The Four Phases of a Virus</h3>
+    <p>Every computer virus generally goes through four distinct phases during its "life," similar to a biological infection.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 200" width="100%" style="max-width:760px;">
+        <rect x="20" y="60" class="svg-box" rx="8" width="160" height="70"/>
+        <text x="100" y="88" text-anchor="middle" class="svg-label" font-size="12">1. Dormant Phase</text>
+        <text x="100" y="106" text-anchor="middle" class="svg-sub" font-size="10">Virus is idle, waiting</text>
+        <text x="100" y="120" text-anchor="middle" class="svg-sub" font-size="10">for a trigger event</text>
+
+        <line x1="180" y1="95" x2="220" y2="95" class="svg-arrow"/>
+
+        <rect x="220" y="60" class="svg-box-alt" rx="8" width="160" height="70"/>
+        <text x="300" y="88" text-anchor="middle" class="svg-label" font-size="12">2. Propagation</text>
+        <text x="300" y="106" text-anchor="middle" class="svg-sub" font-size="10">Copies itself into other</text>
+        <text x="300" y="120" text-anchor="middle" class="svg-sub" font-size="10">programs or files</text>
+
+        <line x1="380" y1="95" x2="420" y2="95" class="svg-arrow"/>
+
+        <rect x="420" y="60" class="svg-box-alt" rx="8" width="160" height="70"/>
+        <text x="500" y="88" text-anchor="middle" class="svg-label" font-size="12">3. Triggering</text>
+        <text x="500" y="106" text-anchor="middle" class="svg-sub" font-size="10">Activated by a date,</text>
+        <text x="500" y="120" text-anchor="middle" class="svg-sub" font-size="10">action, or condition</text>
+
+        <line x1="580" y1="95" x2="620" y2="95" class="svg-arrow"/>
+
+        <rect x="620" y="60" class="svg-box-dark" rx="8" width="150" height="70"/>
+        <text x="695" y="88" text-anchor="middle" class="svg-label-white" font-size="12">4. Execution</text>
+        <text x="695" y="106" text-anchor="middle" fill="#c9def7" font-size="10">Payload runs —</text>
+        <text x="695" y="120" text-anchor="middle" fill="#c9def7" font-size="10">the actual damage</text>
+      </svg>
+      <p class="caption">Fig 5.1 — The four-phase life cycle of a typical computer virus.</p>
+    </div>
+    <ul class="simple">
+      <li><strong>Dormant Phase:</strong> The virus exists on the system but stays inactive, avoiding detection.</li>
+      <li><strong>Propagation Phase:</strong> It copies itself into other programs, files, or areas of disk storage, spreading its presence.</li>
+      <li><strong>Triggering Phase:</strong> A specific event activates it — a date (like a logic bomb), a number of executions, or a user action.</li>
+      <li><strong>Execution Phase:</strong> The virus performs its actual intended function — this could range from a harmless message to deleting files or stealing data.</li>
+    </ul>
+
+    <h3 class="subhead" id="m5-2">5.2 Countermeasures</h3>
+    <table class="info-table">
+      <tr><th>Countermeasure</th><th>What It Does</th></tr>
+      <tr><td><strong>Detection</strong></td><td>Antivirus software scans for known virus signatures and unusual behavior patterns</td></tr>
+      <tr><td><strong>Identification</strong></td><td>Once detected, the specific virus strain is identified to determine the correct removal method</td></tr>
+      <tr><td><strong>Removal</strong></td><td>The virus is deleted or quarantined from the infected system</td></tr>
+      <tr><td><strong>Prevention</strong></td><td>Keeping software patched, using firewalls, avoiding suspicious downloads/links, regular backups</td></tr>
+      <tr><td><strong>Behavior-blocking software</strong></td><td>Monitors program behavior in real time and blocks suspicious actions before damage occurs, even for unknown viruses</td></tr>
+    </table>
+    <div class="key-point">✅ Key takeaway: Modern antivirus tools combine signature-based detection (matching known viruses) with behavior-based detection (catching new, unknown threats by their suspicious actions).</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 6 ============ -->
+  <section class="module" id="m6">
+    <div class="module-header">
+      <div class="module-number">6</div>
+      <h2>Mobile Phone Security: AAA in GSM Phones</h2>
+    </div>
+    <p>GSM (Global System for Mobile Communications) is the technology behind traditional mobile networks. Its security model is built around the same <strong>AAA framework</strong> you saw in Unit 1 — but applied specifically to phone calls and SIM cards.</p>
+    <ul class="simple">
+      <li><strong>Authentication:</strong> Confirms the SIM card is genuine and belongs to a valid subscriber, using a challenge-response mechanism.</li>
+      <li><strong>Authorization:</strong> Determines what network services the subscriber is permitted to use (calls, SMS, data, roaming).</li>
+      <li><strong>Accounting:</strong> Tracks usage for billing purposes (call duration, data used, etc.).</li>
+    </ul>
+
+    <p>GSM authentication works using a shared secret key (<strong>Ki</strong>) stored both on the SIM card and in the network's <strong>Authentication Center (AuC)</strong> — it is never transmitted over the air.</p>
+    <ol class="simple">
+      <li>Network generates a random number (<strong>RAND</strong>) and sends it to the phone.</li>
+      <li>Both the SIM and the AuC independently run RAND through an algorithm (A3) using the secret key Ki, producing a <strong>Signed Response (SRES)</strong>.</li>
+      <li>The phone sends its SRES back to the network.</li>
+      <li>The network compares the SIM's SRES with its own calculated SRES.</li>
+      <li>If they match → authentication successful; a session key (Kc) is also derived (via algorithm A8) to encrypt the actual call using algorithm A5.</li>
+    </ol>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 240" width="100%" style="max-width:640px;">
+        <text x="130" y="25" text-anchor="middle" class="svg-label">Mobile Phone (SIM)</text>
+        <text x="570" y="25" text-anchor="middle" class="svg-label">Network (AuC)</text>
+
+        <rect x="40" y="45" class="svg-box-alt" rx="8" width="180" height="35"/>
+        <text x="130" y="67" text-anchor="middle" class="svg-label" font-size="11">Holds secret key Ki</text>
+        <rect x="480" y="45" class="svg-box-alt" rx="8" width="180" height="35"/>
+        <text x="570" y="67" text-anchor="middle" class="svg-label" font-size="11">Holds secret key Ki</text>
+
+        <line x1="480" y1="90" x2="220" y2="90" class="svg-arrow"/>
+        <text x="350" y="83" text-anchor="middle" class="svg-sub" font-size="10">← Sends RAND (random challenge)</text>
+
+        <rect x="40" y="105" class="svg-box-dark" rx="8" width="180" height="45"/>
+        <text x="130" y="125" text-anchor="middle" class="svg-label-white" font-size="11">Compute SRES</text>
+        <text x="130" y="141" text-anchor="middle" fill="#c9def7" font-size="9">using A3(Ki, RAND)</text>
+
+        <rect x="480" y="105" class="svg-box-dark" rx="8" width="180" height="45"/>
+        <text x="570" y="125" text-anchor="middle" class="svg-label-white" font-size="11">Compute SRES</text>
+        <text x="570" y="141" text-anchor="middle" fill="#c9def7" font-size="9">using A3(Ki, RAND)</text>
+
+        <line x1="220" y1="127" x2="480" y2="127" class="svg-arrow"/>
+        <text x="350" y="120" text-anchor="middle" class="svg-sub" font-size="10">Sends SRES →</text>
+
+        <rect x="230" y="175" class="svg-box-alt" rx="8" width="240" height="45"/>
+        <text x="350" y="195" text-anchor="middle" class="svg-label" font-size="11">Compare both SRES values</text>
+        <text x="350" y="212" text-anchor="middle" class="svg-sub" font-size="10">Match → Authenticated ✅ + derive Kc for call encryption</text>
+      </svg>
+      <p class="caption">Fig 6.1 — GSM's challenge-response authentication using the shared secret key Ki.</p>
+    </div>
+    <div class="warning-point">⚠️ Note: The A5 encryption algorithm used for older GSM calls has known weaknesses, which is one reason modern networks (3G/4G/5G) use stronger, updated authentication and encryption standards.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 7 ============ -->
+  <section class="module" id="m7">
+    <div class="module-header">
+      <div class="module-number">7</div>
+      <h2>Security in CDMA Communication & Online/Mobile Banking Security</h2>
+    </div>
+
+    <h3 class="subhead" id="m7-1">7.1 CDMA Security Features</h3>
+    <p>CDMA (Code Division Multiple Access) is another mobile communication technology (used historically by carriers like Verizon). Unlike GSM, CDMA has some security advantages built into how it fundamentally works.</p>
+    <ul class="simple">
+      <li><strong>Spread Spectrum Technology:</strong> Every call is spread across a wide range of frequencies using a unique code, making it inherently harder to eavesdrop on compared to older narrowband systems.</li>
+      <li><strong>Unique PN (Pseudo-Noise) Codes:</strong> Each user's signal is tagged with a unique code, so multiple calls can share the same frequency band without interfering — and without an attacker easily isolating a single conversation.</li>
+      <li><strong>Authentication:</strong> Similar challenge-response approach to GSM, using a shared secret key stored on the device (A-key) to verify subscriber identity.</li>
+      <li><strong>Voice Privacy:</strong> Uses encryption (based on keys derived during authentication) to protect the actual voice/data content.</li>
+    </ul>
+    <div class="key-point">✅ Key takeaway: CDMA's spread-spectrum design provides a natural layer of protection against casual interception, on top of its explicit authentication and encryption mechanisms.</div>
+
+    <h3 class="subhead" id="m7-2">7.2 Online & Mobile Banking Security</h3>
+    <p>Banking apps and websites combine <em>everything covered in this course</em> — encryption, hashing, authentication, PKI — into layered protection because financial data is one of the highest-value targets for attackers.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 280" width="100%" style="max-width:640px;">
+        <rect x="20" y="20" class="svg-box-dark" rx="8" width="660" height="40"/>
+        <text x="350" y="45" text-anchor="middle" class="svg-label-white" font-size="13">User (Mobile App / Website)</text>
+
+        <line x1="350" y1="60" x2="350" y2="80" class="svg-arrow"/>
+        <rect x="80" y="80" class="svg-box-alt" rx="8" width="540" height="40"/>
+        <text x="350" y="105" text-anchor="middle" class="svg-label" font-size="12">Layer 1: TLS/HTTPS Encryption (protects data in transit)</text>
+
+        <line x1="350" y1="120" x2="350" y2="140" class="svg-arrow"/>
+        <rect x="80" y="140" class="svg-box-alt" rx="8" width="540" height="40"/>
+        <text x="350" y="165" text-anchor="middle" class="svg-label" font-size="12">Layer 2: Multi-Factor Authentication (password + OTP/biometric)</text>
+
+        <line x1="350" y1="180" x2="350" y2="200" class="svg-arrow"/>
+        <rect x="80" y="200" class="svg-box-alt" rx="8" width="540" height="40"/>
+        <text x="350" y="225" text-anchor="middle" class="svg-label" font-size="12">Layer 3: Transaction Signing & Verification (digital signatures)</text>
+
+        <line x1="350" y1="240" x2="350" y2="255" class="svg-arrow"/>
+        <rect x="140" y="255" class="svg-box" rx="8" width="420" height="20"/>
+      </svg>
+      <p class="caption">Fig 7.1 — Layered security model used in typical online/mobile banking systems.</p>
+    </div>
+
+    <table class="info-table">
+      <tr><th>Security Measure</th><th>Purpose</th></tr>
+      <tr><td>HTTPS / TLS encryption</td><td>Protects data traveling between your device and the bank's server</td></tr>
+      <tr><td>Multi-Factor Authentication (MFA)</td><td>Requires password + OTP/biometric, so a stolen password alone can't grant access</td></tr>
+      <tr><td>Digital certificates (PKI)</td><td>Confirms you're really connecting to your bank's genuine server, not a fake one</td></tr>
+      <tr><td>Transaction signing</td><td>Ensures each transaction request is authentic and cannot be altered in transit</td></tr>
+      <tr><td>Session timeouts</td><td>Automatically logs out inactive sessions to reduce risk from unattended devices</td></tr>
+      <tr><td>Device/App fingerprinting</td><td>Flags logins from unrecognized devices or locations for extra verification</td></tr>
+      <tr><td>Encrypted local storage</td><td>Protects any sensitive data cached on the mobile device itself</td></tr>
+    </table>
+    <div class="analogy"><strong>Simple analogy:</strong> Banking security is like a bank vault protected by multiple independent systems — a locked door (encryption), a guard checking ID and a second ID (MFA), a verified signature on withdrawal slips (transaction signing), and cameras watching for anything unusual (fraud/device monitoring). Even if one layer fails, the others still protect your money.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>Unit 2: Authentication, Malware & Mobile Security Fundamentals</strong> — Complete Course Reference Module</p>
+  <p>Covers all 7 topics with self-contained explanations and diagrams — no external material required for this module.</p>
+</footer>
+
+</body>
+</html>
